@@ -1,4 +1,16 @@
 services:
+  metabase:
+    image: metabase/metabase:v0.65.7
+    container_name: metabase
+    ports:
+      - 3002:3000
+    environment:
+      JAVA_TIMEZONE: Africa/Cairo
+      MB_DB_FILE: /metabase-data/metabase.db
+    volumes:
+      - metabase-data:/metabase-data
+    networks:
+      - sohnic-network
   db:
     image: postgres:16-alpine
     container_name: sohnic-postgres
@@ -42,7 +54,7 @@ services:
       target: development
     container_name: sohnic-app
     ports:
-      - '3001:3000'
+      - '3000:3000'
     volumes:
       - .:/app
       - /app/node_modules
@@ -52,6 +64,7 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    restart: unless-stopped
     networks:
       - sohnic-network
 
@@ -61,6 +74,9 @@ volumes:
     driver: local
   pgadmin-data:
     name: sohnic-pgadmin-data
+    driver: local
+  metabase-data:
+    name: sohnic-metabase-data
     driver: local
 
 networks:
