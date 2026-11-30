@@ -203,10 +203,6 @@ const itemRows: {
   reorderPoint: number;
 }[] = [];
 const customerRows: { id: string }[] = [];
-const reorderInfo: { warehouseName: string; itemName: string; qty: number; reorderPoint: number }[] = [];
-
-let orderCount = 0;
-let returnedLineCount = 0;
 
 // ---------------------------------------------------------------------------
 // Steps
@@ -427,12 +423,6 @@ async function seedPeopleAndCatalog() {
         warehouseId: w.id,
         quantity: qty,
         lastStocktakeDate: chance(0.3) ? dstr(pastDate(START, 0, 300)) : null,
-      });
-      reorderInfo.push({
-        warehouseName: branch.name,
-        itemName: item.name,
-        qty,
-        reorderPoint: item.reorderPoint,
       });
     }
   }
@@ -774,7 +764,6 @@ async function seedSales() {
 
     for (const l of lines) {
       const returned = chance(0.03); // customer returns — see getCOGS() note
-      if (returned) returnedLineCount++;
       lineIn.push({
         id: uid(),
         orderId,
@@ -790,7 +779,6 @@ async function seedSales() {
 
   }
 
-  orderCount = orderIn.length;
   for (const c of chunk(orderIn)) await db.insert(orders).values(c);
   for (const c of chunk(lineIn)) await db.insert(orderItems).values(c);
 }
@@ -994,23 +982,6 @@ async function seedQuality() {
   for (const c of chunk(retIn)) await db.insert(returns).values(c);
 }
 
-function printSummary() {
-  const below = reorderInfo.filter((r) => r.qty <= r.reorderPoint);
-  console.log(`\n📉 Items at/below reorder point: ${below.length}`);
-  below.slice(0, 6).forEach((r) => console.log(`   ${r.warehouseName} — ${r.itemName}: ${r.qty} / ${r.reorderPoint}`));
-
-  console.log(
-    `\n🧾 Orders: ${orderCount} (incl. ${BOUNDARY_DATES.length} boundary-dated)  |  ` +
-      `returned line items: ${returnedLineCount}  |  delivered POs: ${deliveredPoRecords.length}  |  ` +
-      `completed mfg batches: ${batchRecords.length}`,
-  );
-
-  console.log(`\n🔐 Demo login — password: ${DEMO_PASSWORD}`);
-  USERS.forEach((u) =>
-    console.log(`   ${u.email.padEnd(28)} ${u.role.padEnd(16)} ${u.branch}${u.isActive ? '' : '  [inactive]'}`),
-  );
-}
-
 // ---------------------------------------------------------------------------
 // Main
 // ---------------------------------------------------------------------------
@@ -1026,7 +997,6 @@ async function main() {
   await seedSales();
   await seedTransfers();
   await seedQuality();
-  printSummary();
 
   console.log(`\n🎉 Done in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
   process.exit(0);
