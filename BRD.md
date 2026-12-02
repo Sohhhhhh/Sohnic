@@ -326,7 +326,7 @@ The manufacturing process requires various raw materials and components:
    - Based on sales forecasts and current stock
 2. Main branch reviews and approves requests
 3. Products transferred from main to sub-branch warehouses
-4. Transfer documented with delivery notes
+4. Transfer tracked from dispatch to confirmed receipt
 
 ---
 
@@ -368,12 +368,10 @@ Features:
 
 - Register and manage supplier profiles (contact info, payment terms, lead times, component types supplied)
 - Create purchase requests specifying required raw materials and quantities
-- Send purchase requests to suppliers for quotation
 - Record and store supplier quotations (price, lead time, terms, validity)
 - Compare quotations and select the most suitable offer based on cost, delivery time, and quality
 - Generate and send a purchase order to the selected supplier after manager approval
 - Track the status of each purchase order from creation to delivery
-- Maintain a performance history for each supplier (pricing consistency, delivery accuracy, quality feedback)
 
 ---
 
@@ -387,7 +385,7 @@ Features:
 - Maintain a detailed catalog of all raw materials with their specifications and supplier references
 - Display real-time stock levels at the main warehouse
 - Allow manual stocktaking by the storage manager, including stock adjustments
-- Generate automatic alerts when material stock levels reach or fall below the reorder point (without forcing a reorder)
+- Flag material stock at or below the reorder point with a low-stock filter (without forcing a reorder)
 - Bill of Materials (BOM) for each headphone model:
 
 ### Example BOM for Product 1 (Arduino Uno Compatible Board):
@@ -448,10 +446,7 @@ Features:
 - Track batch numbers for traceability
 - Record materials sent to manufacturer (reduces warehouse inventory)
 - Record finished goods received (increases finished goods inventory)
-- Calculate per-unit manufacturing cost:
-  - Raw material costs
-  - Manufacturing and assembly fees
-  - Transportation costs
+- Calculate manufacturing cost from BOM material costs (standard price × quantity)
 
 ---
 
@@ -472,7 +467,6 @@ _As a sub-branch manager, I need to request inventory from main branch_
 3. Upon approval:
    - Generate transfer order
    - Update inventory (deduct from main)
-   - Print delivery note
 4. Sub-branch confirms receipt (add to sub)
 
 ### Transfer Tracking
@@ -500,7 +494,6 @@ Features:
   - Customer type (individual/business/educational)
   - Date/time
 - Automatically reduce inventory at selling location
-- Generate receipt/invoice
 - Track sales by customer segment
 
 ---
@@ -548,7 +541,6 @@ _As a CEO (Super Admin), I need profitability analysis_
 
 - Raw material costs per product (from BOM)
 - Manufacturing costs per batch
-- Transfer costs (if applicable)
 
 ### Revenue Tracking
 
@@ -559,10 +551,7 @@ _As a CEO (Super Admin), I need profitability analysis_
 
 ### Profitability Analysis
 
-- Profit margin per product
 - Branch-level Profit & Loss
-- Supplier cost comparison
-- Customer segment profitability
 
 ---
 
@@ -607,26 +596,18 @@ _As management, I need periodic financial insights to evaluate performance and g
 
 ### Report Types
 
-- Weekly Reports (per branch):
-
-  - Track weekly revenue, expenses, and profit summary for each branch
-  - Highlight cost fluctuations and short-term trends
-  - Top-selling products
-
 - Monthly Reports (per branch):
 
   - Provide detailed breakdowns of branch income, expenses, and profitability
-  - Include supplier cost comparisons and stock valuation
   - Customer segment analysis
 
 - Annual Report (all branches combined):
   - Consolidated view of company-wide financial performance
-  - Compare branch profitability, total revenue, and yearly growth
+  - Compare branch profitability and total revenue
 
-### Export Options
+### Scheduling & Access
 
-- PDF, Excel, CSV formats
-- Automatic scheduling for weekly, monthly, and annual report generation
+- Automatic scheduling for monthly and annual report generation
 - CEO has full access to all reports; each Branch Admin can view their own branch reports only
 
 ---

@@ -61,6 +61,8 @@ services:
       - /app/dist
     env_file:
       - .env
+    environment:
+      DATABASE_URL: postgresql://sohnic_user:sohnic_pass@db:5432/sohnic
     depends_on:
       db:
         condition: service_healthy
