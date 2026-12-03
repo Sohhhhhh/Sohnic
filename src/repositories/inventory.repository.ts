@@ -129,19 +129,9 @@ export class InventoryRepository implements IInventoryRepository {
     return rows;
   }
 
-  async addStock(itemId: string, quantity: number) {
+  async addStock(itemId: string, quantity: number, tx?: TX) {
     const warehouseId = await this.getMainWarehouseId();
-    const [updated] = await db
-      .update(inventory)
-      .set({ quantity: sql`${inventory.quantity} + ${quantity}` })
-      .where(
-        and(
-          eq(inventory.itemId, itemId),
-          eq(inventory.warehouseId, warehouseId),
-        ),
-      )
-      .returning();
-    return updated;
+    return this.upsert(itemId, warehouseId, quantity, tx);
   }
 
   async getWarehouseByBranchId(branchId: string) {

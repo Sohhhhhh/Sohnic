@@ -148,14 +148,6 @@ Conventions:
 - **Inspections:** database check constraints enforce exactly one source reference per inspection type, valid quantities, and a defect type on non-passing results.
 - **Money:** stored as `numeric` and returned as strings to avoid float errors.
 
-### Known limitations
-
-- Completing a return does not deduct stock.
-- Purchase order delivery adds stock before inspection, while manufactured goods are added only after a passed inspection.
-- Transfers add stock to the sub-branch on receipt, before the inspection that gates completion.
-- A manufacturing order can be completed with fewer batches than ordered.
-- Reports do not include supplier cost comparison, stock valuation, or period-over-period growth.
-
 ---
 
 ## Scripts
